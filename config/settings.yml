@@ -1,0 +1,11 @@
+plugins:
+  user_levels_enabled:
+    default: true
+    client: true
+  user_levels_checkin_exp:
+    default: 5
+    min: 0
+    max: 1000
+  user_levels_display_in_posts:
+    default: true
+    client: true

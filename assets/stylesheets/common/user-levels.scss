@@ -1,0 +1,504 @@
+// Shared building blocks for the level center page and the admin page.
+.ul-card {
+  padding: 18px 20px;
+  border: 1px solid var(--primary-low);
+  border-radius: 12px;
+  background: var(--secondary);
+}
+
+.ul-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+}
+
+.ul-hint {
+  color: var(--primary-medium);
+  font-size: 0.85rem;
+}
+
+.ul-empty {
+  color: var(--primary-medium);
+}
+
+.ul-loading {
+  color: var(--primary-medium);
+  font-size: 0.9rem;
+}
+
+.user-levels-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ul-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--primary-low);
+  border-left: 4px solid var(--tertiary);
+  border-radius: 12px;
+  background: var(--secondary);
+
+  &-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &-main {
+    flex: 1 1 200px;
+    min-width: 0;
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+    }
+  }
+
+  &-hint {
+    margin: 0;
+    color: var(--primary-medium);
+    font-size: 0.85rem;
+  }
+
+  &-exp {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+
+    span {
+      color: var(--primary-medium);
+      font-size: 0.8rem;
+    }
+
+    strong {
+      font-size: 1.6rem;
+      line-height: 1.1;
+    }
+  }
+}
+
+.ul-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &-bar {
+    flex: 1;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--primary-low);
+    overflow: hidden;
+  }
+
+  &-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: var(--tertiary);
+    transition: width 0.3s ease;
+  }
+
+  &-label {
+    min-width: 3em;
+    text-align: right;
+    color: var(--primary-medium);
+    font-size: 0.85rem;
+  }
+
+  &-hint {
+    margin: 10px 0 0;
+    color: var(--primary-medium);
+    font-size: 0.85rem;
+  }
+}
+
+.ul-max {
+  color: var(--success);
+  font-size: 0.85rem;
+}
+
+.ul-next {
+  color: var(--primary-medium);
+  font-size: 0.85rem;
+}
+
+.ul-level-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ul-level-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--primary-low);
+  border-radius: 10px;
+
+  &.is-current {
+    border-color: var(--tertiary);
+    background: var(--tertiary-very-low, var(--primary-very-low));
+  }
+}
+
+.ul-icon-img {
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.ul-level-dot {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary-low); // fallback when a level has no color
+}
+
+.ul-level-main {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+  }
+
+  small {
+    color: var(--primary-medium);
+    font-size: 0.8rem;
+  }
+}
+
+.ul-level-exp {
+  color: var(--primary-medium);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.ul-award-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ul-award-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--primary-low);
+  border-radius: 8px;
+}
+
+.ul-award-main {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+  }
+
+  small {
+    color: var(--primary-medium);
+    font-size: 0.78rem;
+  }
+}
+
+.ul-award-points {
+  color: var(--success);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+// Level badge inside the user card.
+// The card's `.names span { display: block }` rule (user-card.scss) would
+// otherwise turn the pill and its label span into block boxes, stacking the
+// badge onto the title line below it. Scope everything to inline-flex here.
+.ul-card-badge {
+  display: flex;
+  margin-top: 4px;
+  line-height: 1.4;
+
+  &-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+
+    > span {
+      display: inline;
+      font-size: inherit;
+    }
+
+    .d-icon,
+    img {
+      flex: 0 0 auto;
+      width: 0.9em;
+      height: 0.9em;
+    }
+  }
+}
+
+// Admin page
+.user-levels-admin {
+  .ul-admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .ul-admin-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+
+    label,
+    .ul-form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+      color: var(--primary-medium);
+    }
+
+    .ul-form-label {
+      display: block;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    .ul-check-label {
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 6px;
+
+      input {
+        width: auto;
+      }
+    }
+
+    .ul-field-wide {
+      grid-column: span 2;
+    }
+  }
+
+  .ul-admin-form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 8px;
+  }
+
+  .ul-table-scroll {
+    overflow-x: auto;
+  }
+
+  table.ul-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--primary-low);
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--primary-medium);
+      font-size: 0.82rem;
+      font-weight: normal;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-width: 70px;
+      margin: 0;
+    }
+
+    .ul-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ul-desc-cell {
+      white-space: normal;
+      min-width: 160px;
+    }
+  }
+
+  .ul-table-hint {
+    display: block;
+    max-width: 260px;
+    margin-top: 4px;
+    color: var(--primary-medium);
+    font-size: 0.76rem;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .ul-empty {
+    color: var(--primary-medium);
+  }
+
+  .ul-notice {
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--success);
+    color: var(--success);
+    background: var(--primary-very-low);
+
+    &--error {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+  }
+
+  .ul-icon-cell {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 160px;
+
+    select {
+      min-width: 84px;
+    }
+  }
+
+  .ul-icon-picker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    select {
+      flex: 1 1 auto;
+      min-width: 84px;
+    }
+  }
+
+  .ul-icon-preview {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 4px;
+
+    &--glyph {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-medium);
+      font-size: 1rem;
+    }
+  }
+
+  .ul-upload-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ul-hidden-file {
+    display: none;
+  }
+
+  .ul-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .ul-stat {
+    padding: 12px 14px;
+    border: 1px solid var(--primary-low);
+    border-radius: 10px;
+
+    span {
+      display: block;
+      color: var(--primary-medium);
+      font-size: 0.8rem;
+    }
+
+    strong {
+      font-size: 1.4rem;
+    }
+  }
+
+  .ul-warn {
+    color: var(--danger);
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .user-levels-page {
+    padding: 12px;
+
+    .ul-hero-exp {
+      align-items: flex-start;
+    }
+  }
+
+  .user-levels-admin .ul-admin-form {
+    grid-template-columns: 1fr 1fr;
+
+    .ul-field-wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .user-levels-admin .ul-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
