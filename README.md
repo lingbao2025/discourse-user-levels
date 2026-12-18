@@ -102,6 +102,8 @@ DiscourseEvent.trigger(
 | 后台管理页 / 前台样式异常排查结论 | 新内核下需用 `import { i18n } from "discourse-i18n"`；改 `.gjs`/`.scss`/语言包后必须重新预编译并重启容器 | — |
 
 > 运维经验：改插件源码后必须同步两处——宿主 `/var/discourse/shared/standalone/plugins-src/discourse-user-levels`（持久副本，供下次 rebuild）与容器 `/var/www/discourse/plugins/discourse-user-levels`（当前运行副本），属主 `discourse:discourse`；改动含 `.gjs`/`.scss`/语言包时需在容器内以 discourse 用户重新 `bundle exec rake assets:precompile` 并重启容器。client 端语言包改动必须重启进程才生效（运行时内存缓存）。
+>
+> **插件目录需保留独立 `.git` 仓库**（remote 指向 `github.com/hanfuit/…`，非 discourse 组织）：后台插件列表的「作者」与 commit 号由仓库信息得出。目录若没有 `.git`，Discourse 的 GitRepo 会向上找到核心仓库 `/var/www/discourse/.git`，被判定为 Discourse 官方插件，页面就会显示「作者 Discourse」并带出内核 commit。更新源码后在 plugins-src 目录执行 `git add -A && git commit`，并把 `.git` 一并同步进容器。
 
 ## 目录结构（主要文件）
 
