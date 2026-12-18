@@ -2,13 +2,16 @@
 
 给 Discourse 增加基于经验的用户等级与头衔系统。经验值来自官方插件 `discourse-gamification`（作为账本与计分引擎），等级插件只负责等级规则、幂等发放封装、展示与后台管理。
 
+当前版本 **0.3.1**，作者 **灵宝仙君**。
+
 - 等级 **不等于用户组**，不改变任何权限；
 - 经验 **不可消费、不可兑换**，与签到插件里可消费的积分完全独立记账；
 - 等级 **只升不降**：`user_level_states` 记录历史最高等级，经验回落不降级。
 
 ## 功能
 
-- **后台等级配置**：`/admin/plugins/discourse-user-levels`，可新增/编辑/删除/上下移动等级，字段：等级号、头衔、所需经验、颜色、图标、说明、启用。
+- **后台等级配置**：`/admin/plugins/discourse-user-levels/user-levels-manage`（旧地址 `/admin/plugins/discourse-user-levels/manage` 后端仍兼容），可新增/编辑/删除/上下移动等级，字段：等级号、头衔、所需经验、颜色、图标、说明、启用。
+- **后台管理页路由**：子路由 path 必须全局唯一（`user-levels-manage`）。曾在 2026-12-18 与签到插件同用 `manage` 导致两插件路由冲突、签到后台页崩溃，详见下方修复记录。
 - **自定义等级图标**：图标列支持内置 Font Awesome 图标，也可上传 PNG / JPG / WebP / SVG（≤512KB，`upload_type=user_level_icon`）；上传后写入 `user_levels.icon_upload_id`，展示时优先用图片，点「恢复内置图标」可回退。
 - **校验**：至少 1 个启用等级；第 1 级所需经验必须为 0；启用等级所需经验严格递增；等级号唯一。
 - **默认 6 级种子**：新手上路 0 / 初出茅庐 200 / 小有名气 1500 / 论坛常客 4500 / 资深达人 10800 / 传奇元老 28800。
@@ -93,6 +96,30 @@ DiscourseEvent.trigger(
 | 后台所有按钮报错 | `user-levels-manage.js` 大量 `I18n.t` 未 import | 补 import 并替换为 `i18n(...)` |
 | 用户卡片没有等级徽章 | `add_to_serializer(:user, ...)` 覆盖不到 `UserCardSerializer`（`/u/:username/card.json`） | 额外 `add_to_serializer(:user_card, :user_level)`，并用 `renderInOutlet("user-card-after-username")` 渲染徽章组件 |
 | 自定义图标会被转 JPEG / 被孤儿清理删掉 | `UploadCreator::ADMIN_ASSET_TYPES` 不含新上传类型；`user_levels` 的引用不算「被使用」 | 把 `user_level_icon` 加入该常量白名单，并注册 `Upload.add_in_use_callback` |
+| 用户卡片上等级徽章罩住「领导者」头衔 | 核心 `user-card.scss` 的 `.first-row .names span { display:block }` 命中徽章内元素；徽章容器又误用带 `ellipsis/overflow:hidden` 的 `names__secondary` 类 | 徽章容器去掉 `names__secondary`，pill 由 `<span>` 改 `<div>`；`user-levels.scss` 的 `.ul-card-badge` 规则隔离，徽章独立成行、头衔完整显示 |
+| rebuild 升级内核后全站白屏（签到插件 initializer 调已删除的 `api.addUserNavSidebarLink`） | 新版内核移除旧 API，插件 initializer 无条件调用导致 Ember 启动中断 | 两个插件所有 initializer 的插件 API 调用加 `hasApi()` / `typeof api.xxx === "function"` 守卫；本插件 `setAdminPluginIcon`、`addAdminPluginConfigurationNav` 同样加守卫 |
+| 后台签到管理页报「出了点问题」`There is no route named adminPlugins.show.checkin-rewards-manage` | 本插件与签到插件都在 `adminPlugins.show` 下注册子路径 `manage`，路由冲突后签到路由被丢弃 | 本插件子路由 path 改为 `user-levels-manage`，签到改为 `checkin-rewards-manage`；后端 scope 各补对应 `get` 路由，旧 `/manage` 保留兼容 |
+| 后台管理页 / 前台样式异常排查结论 | 新内核下需用 `import { i18n } from "discourse-i18n"`；改 `.gjs`/`.scss`/语言包后必须重新预编译并重启容器 | — |
+
+> 运维经验：改插件源码后必须同步两处——宿主 `/var/discourse/shared/standalone/plugins-src/discourse-user-levels`（持久副本，供下次 rebuild）与容器 `/var/www/discourse/plugins/discourse-user-levels`（当前运行副本），属主 `discourse:discourse`；改动含 `.gjs`/`.scss`/语言包时需在容器内以 discourse 用户重新 `bundle exec rake assets:precompile` 并重启容器。client 端语言包改动必须重启进程才生效（运行时内存缓存）。
+
+## 目录结构（主要文件）
+
+```
+plugin.rb                      # 插件入口：路由、迁移挂载、require、序列化器扩展
+config/settings.yml            # 站点设置定义
+config/locales/                # server.*.yml + client.*.yml
+app/controllers/.../           # user_levels_controller（用户端）+ admin_controller（后台 API）
+app/models/.../                # 等级、用户状态、发放审计模型
+lib/discourse_user_levels/     # 服务层（等级计算、经验发放等）
+db/migrate/                    # 建表迁移 + 20261218000001_add_icon_upload_to_user_levels
+assets/javascripts/discourse/
+  components/user-level-badge.gjs        # 帖子/卡片等级徽章
+  controllers/user-levels.js / routes / templates（等级中心页）
+  initializers/                          # 侧边栏入口、导航
+admin/assets/javascripts/discourse/      # 后台等级管理页（路由/控制器/模板）
+```
+
 
 ## 回滚
 
