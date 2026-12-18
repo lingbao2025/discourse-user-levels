@@ -2,7 +2,7 @@
 
 给 Discourse 增加基于经验的用户等级与头衔系统。经验值来自官方插件 `discourse-gamification`（作为账本与计分引擎），等级插件只负责等级规则、幂等发放封装、展示与后台管理。
 
-当前版本 **0.3.1**，作者 **灵宝仙君**。
+当前版本 **0.3.2**，作者 **灵宝仙君**。
 
 - 等级 **不等于用户组**，不改变任何权限；
 - 经验 **不可消费、不可兑换**，与签到插件里可消费的积分完全独立记账；
@@ -96,6 +96,7 @@ DiscourseEvent.trigger(
 | 后台所有按钮报错 | `user-levels-manage.js` 大量 `I18n.t` 未 import | 补 import 并替换为 `i18n(...)` |
 | 用户卡片没有等级徽章 | `add_to_serializer(:user, ...)` 覆盖不到 `UserCardSerializer`（`/u/:username/card.json`） | 额外 `add_to_serializer(:user_card, :user_level)`，并用 `renderInOutlet("user-card-after-username")` 渲染徽章组件 |
 | 自定义图标会被转 JPEG / 被孤儿清理删掉 | `UploadCreator::ADMIN_ASSET_TYPES` 不含新上传类型；`user_levels` 的引用不算「被使用」 | 把 `user_level_icon` 加入该常量白名单，并注册 `Upload.add_in_use_callback` |
+| 上传自定义图标总提示「图标上传失败」（实际后端已成功） | `/uploads.json` 返回平铺的上传对象 `{id,url,...}`，前端却读 `response.upload.id` | 改为 `response?.upload || response`，兼容两种结构（v0.3.2） |
 | 用户卡片上等级徽章罩住「领导者」头衔 | 核心 `user-card.scss` 的 `.first-row .names span { display:block }` 命中徽章内元素；徽章容器又误用带 `ellipsis/overflow:hidden` 的 `names__secondary` 类 | 徽章容器去掉 `names__secondary`，pill 由 `<span>` 改 `<div>`；`user-levels.scss` 的 `.ul-card-badge` 规则隔离，徽章独立成行、头衔完整显示 |
 | rebuild 升级内核后全站白屏（签到插件 initializer 调已删除的 `api.addUserNavSidebarLink`） | 新版内核移除旧 API，插件 initializer 无条件调用导致 Ember 启动中断 | 两个插件所有 initializer 的插件 API 调用加 `hasApi()` / `typeof api.xxx === "function"` 守卫；本插件 `setAdminPluginIcon`、`addAdminPluginConfigurationNav` 同样加守卫 |
 | 后台签到管理页报「出了点问题」`There is no route named adminPlugins.show.checkin-rewards-manage` | 本插件与签到插件都在 `adminPlugins.show` 下注册子路径 `manage`，路由冲突后签到路由被丢弃 | 本插件子路由 path 改为 `user-levels-manage`，签到改为 `checkin-rewards-manage`；后端 scope 各补对应 `get` 路由，旧 `/manage` 保留兼容 |

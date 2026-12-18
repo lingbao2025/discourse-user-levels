@@ -2,7 +2,7 @@
 
 # name: discourse-user-levels
 # about: User levels and titles driven by discourse-gamification experience points.
-# version: 0.3.1
+# version: 0.3.2
 # authors: 灵宝仙君
 # url: https://www.hanfuit.com
 # required_version: 3.4.0

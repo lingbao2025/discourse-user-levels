@@ -177,7 +177,9 @@ export default class AdminPluginsShowUserLevelsManageController extends Controll
         contentType: false,
       });
 
-      const upload = response?.upload;
+      // /uploads.json returns the upload object directly ({ id, url, ... });
+      // keep the .upload fallback for older/newer response wrappers.
+      const upload = response?.upload || response;
       if (!upload?.id) {
         this.showError(i18n("user_levels.admin.errors.icon_upload_failed"));
         return null;
