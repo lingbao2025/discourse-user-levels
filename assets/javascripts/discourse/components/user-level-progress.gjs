@@ -124,10 +124,6 @@ export default class UserLevelProgress extends Component {
               alt="LV{{this.level.next_level}}"
             />
           </div>
-          <div class="ul-progress-foot">
-            <span class="ul-progress-levels">{{this.levelsLabel}}</span>
-            <span class="ul-progress-exp">{{this.expLabel}}</span>
-          </div>
         {{else}}
           <div class="ul-progress-head">
             {{#if this.hasCustomIcon}}
