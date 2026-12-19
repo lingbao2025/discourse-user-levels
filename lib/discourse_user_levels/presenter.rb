@@ -48,6 +48,10 @@ module ::DiscourseUserLevels
         progress: result.progress.to_f,
         next_level: result.next_level&.level.to_i,
         next_min_exp: result.next_level&.min_exp.to_i,
+        next_title: result.next_level&.title.to_s,
+        next_color: result.next_level&.color.presence || "#6b7280",
+        next_icon: result.next_level&.icon.presence || "star",
+        next_icon_url: result.next_level&.icon_url,
         max_level: result.max_level == true,
       }
     rescue StandardError => e

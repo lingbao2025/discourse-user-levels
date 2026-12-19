@@ -433,6 +433,37 @@
   transition: width 0.3s ease;
 }
 
+// Custom-icon levels: current level icon -> progress bar -> next level icon.
+.ul-progress-head--icons {
+  gap: 8px;
+
+  .ul-progress-track {
+    flex: 1 1 auto;
+    min-width: 40px;
+  }
+
+  .ul-progress-fill {
+    background: var(--tertiary);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+}
+
+.ul-progress-icon--current,
+.ul-progress-icon--next {
+  flex: 0 0 auto;
+  height: 2em;
+  max-width: none;
+}
+
+.ul-progress-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
 // Admin page
 .user-levels-admin {
   .ul-admin-tabs {
@@ -661,4 +692,12 @@
   .user-levels-admin .ul-stats {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+// The gamification plugin renders its raw score line into the user card's
+// metadata outlet unconditionally (no site setting hides it). It now sits next
+// to the level progress row, so hide it inside the card. Scoped to the user
+// card on purpose: leaderboards and profile pages still show the score.
+.user-card .user-card-metadata-outlet.gamification-score {
+  display: none;
 }

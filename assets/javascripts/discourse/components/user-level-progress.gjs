@@ -6,6 +6,9 @@ import { i18n } from "discourse-i18n";
 // Level progress row for the user card: the LVx -> LVx+1 bar that replaces the
 // raw score line.
 //
+// Custom-icon levels render "current icon -> next icon" with the progress bar
+// between them; built-in glyph levels fall back to the LVx -> LVx+1 text.
+//
 // Rendered into `user-card-metadata`, a plain outlet with no block, so a
 // connector here is safe (nothing to replace).
 export default class UserLevelProgress extends Component {
@@ -37,6 +40,15 @@ export default class UserLevelProgress extends Component {
     return !!this.level?.icon_url;
   }
 
+  // Next level's icon. The server sends it alongside the progress fields.
+  get hasNextCustomIcon() {
+    return !!this.level?.next_icon_url;
+  }
+
+  get showIcons() {
+    return this.hasCustomIcon && !this.isMax && this.hasNextCustomIcon;
+  }
+
   get glyphStyle() {
     return `background: ${this.level.color || "#6b7280"}`;
   }
@@ -45,9 +57,17 @@ export default class UserLevelProgress extends Component {
     return this.level.icon || "star";
   }
 
-  // "LV1 → LV2" on the left, "91 / 200" on the right.
+  get nextGlyphStyle() {
+    return `background: ${this.level.next_color || "#6b7280"}`;
+  }
+
+  get nextGlyphIcon() {
+    return this.level.next_icon || "star";
+  }
+
+  // "LV1 -> LV2" on the left, "91 / 200" on the right.
   get levelsLabel() {
-    return `LV${this.level.level} → LV${this.level.next_level}`;
+    return `LV${this.level.level} \u2192 LV${this.level.next_level}`;
   }
 
   get expLabel() {
@@ -66,26 +86,68 @@ export default class UserLevelProgress extends Component {
 
   <template>
     {{#if this.level}}
-      <div class="user-card-metadata-outlet ul-progress-row" title={{this.title}}>
-        <div class="ul-progress-head">
-          {{#if this.hasCustomIcon}}
-            <img class="ul-progress-icon" src={{this.level.icon_url}} alt="" />
-          {{else}}
-            <span class="ul-progress-glyph" style={{this.glyphStyle}}>
-              {{dIcon this.glyphIcon}}
-            </span>
-          {{/if}}
-          {{#if this.isMax}}
+      <div
+        class="user-card-metadata-outlet ul-progress-row"
+        title={{this.title}}
+      >
+        {{#if this.isMax}}
+          <div class="ul-progress-head">
+            {{#if this.hasCustomIcon}}
+              <img
+                class="ul-progress-icon"
+                src={{this.level.icon_url}}
+                alt=""
+              />
+            {{else}}
+              <span class="ul-progress-glyph" style={{this.glyphStyle}}>
+                {{dIcon this.glyphIcon}}
+              </span>
+            {{/if}}
             <span class="ul-progress-levels">LV{{this.level.level}}</span>
-            <span class="ul-progress-max">{{i18n "user_levels.card.max"}}</span>
-          {{else}}
+            <span class="ul-progress-max">{{i18n
+                "user_levels.card.max"
+              }}</span>
+          </div>
+        {{else if this.showIcons}}
+          <div class="ul-progress-head ul-progress-head--icons">
+            <img
+              class="ul-progress-icon ul-progress-icon--current"
+              src={{this.level.icon_url}}
+              alt="LV{{this.level.level}}"
+            />
+            <div class="ul-progress-track">
+              <div class="ul-progress-fill" style={{this.fillStyle}}></div>
+            </div>
+            <img
+              class="ul-progress-icon ul-progress-icon--next"
+              src={{this.level.next_icon_url}}
+              alt="LV{{this.level.next_level}}"
+            />
+          </div>
+          <div class="ul-progress-foot">
             <span class="ul-progress-levels">{{this.levelsLabel}}</span>
             <span class="ul-progress-exp">{{this.expLabel}}</span>
-          {{/if}}
-        </div>
-        <div class="ul-progress-track">
-          <div class="ul-progress-fill" style={{this.fillStyle}}></div>
-        </div>
+          </div>
+        {{else}}
+          <div class="ul-progress-head">
+            {{#if this.hasCustomIcon}}
+              <img
+                class="ul-progress-icon"
+                src={{this.level.icon_url}}
+                alt=""
+              />
+            {{else}}
+              <span class="ul-progress-glyph" style={{this.glyphStyle}}>
+                {{dIcon this.glyphIcon}}
+              </span>
+            {{/if}}
+            <span class="ul-progress-levels">{{this.levelsLabel}}</span>
+            <span class="ul-progress-exp">{{this.expLabel}}</span>
+          </div>
+          <div class="ul-progress-track">
+            <div class="ul-progress-fill" style={{this.fillStyle}}></div>
+          </div>
+        {{/if}}
       </div>
     {{/if}}
   </template>
