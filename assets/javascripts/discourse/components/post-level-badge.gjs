@@ -30,10 +30,10 @@ export default class PostLevelBadge extends Component {
   }
 
   get showLabel() {
-    // A custom icon is the level itself, so the title always follows it.
+    // A custom uploaded icon already conveys the level: hide the title text.
     // Built-in glyph levels only show text when the site setting asks for it.
     if (this.hasCustomIcon) {
-      return true;
+      return false;
     }
     return this.siteSettings.user_levels_show_poster_label;
   }

@@ -43,12 +43,12 @@ export default class UserLevelBadge extends Component {
     return this.level.icon || "star";
   }
 
+  get showLabel() {
+    // A custom icon replaces the level text entirely.
+    return !this.hasCustomIcon;
+  }
+
   get label() {
-    // A custom uploaded icon already conveys the level, so the text next to it
-    // is just the title. Built-in glyph levels keep the "LVx · title" label.
-    if (this.hasCustomIcon) {
-      return this.level.title || "";
-    }
     return `LV${this.level.level} · ${this.level.title}`;
   }
 
@@ -63,7 +63,9 @@ export default class UserLevelBadge extends Component {
           {{else}}
             {{dIcon this.glyphIcon}}
           {{/if}}
-          <span class="ul-card-badge-text">{{this.label}}</span>
+          {{#if this.showLabel}}
+            <span class="ul-card-badge-text">{{this.label}}</span>
+          {{/if}}
         </div>
       </div>
     {{/if}}
