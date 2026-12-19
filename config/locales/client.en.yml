@@ -18,6 +18,9 @@ en:
       empty_state: "No levels configured yet"
       disabled: "User levels are currently disabled"
       hero_hint: "Experience comes from check-ins and activity. It cannot be spent or redeemed."
+      card:
+        to_next: "%{points} EXP to LV%{level}"
+        max: "Highest level reached"
       refresh: "Refresh"
       nav: "Levels"
       activity:

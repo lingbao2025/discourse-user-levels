@@ -1,7 +1,9 @@
 import { apiInitializer } from "discourse/lib/api";
 import { customSectionLinks } from "discourse/lib/sidebar/custom-community-section-links";
 import { i18n } from "discourse-i18n";
+import PostLevelBadge from "discourse/plugins/discourse-user-levels/discourse/components/post-level-badge";
 import UserLevelBadge from "discourse/plugins/discourse-user-levels/discourse/components/user-level-badge";
+import UserLevelProgress from "discourse/plugins/discourse-user-levels/discourse/components/user-level-progress";
 
 const LINK_NAME = "user-levels";
 
@@ -41,27 +43,29 @@ export default apiInitializer("1.8.0", (api) => {
     });
   }
 
+  // Level badge in the post author line, rendered right after the username /
+  // title inside `.names`. The legacy `addPosterIcons` transformer only
+  // understands Font Awesome glyphs / emoji, so custom uploaded icons cannot
+  // go through it.
+  //
+  // `post-meta-data-poster-name` is a standard outlet whose block carries the
+  // username markup: registering a plain connector on it replaces that block.
+  // Its `__after` sub-outlet is rendered after the block instead, which is
+  // exactly where the badge belongs.
   if (
-    hasApi(api, "addPosterIcons") &&
-    siteSettings.user_levels_display_in_posts
+    siteSettings.user_levels_display_in_posts &&
+    hasApi(api, "renderAfterWrapperOutlet")
   ) {
-    api.addPosterIcons((_cfs, post) => {
-      const level = post?.user_level;
-      if (!level || !level.level) {
-        return;
-      }
-
-      return {
-        icon: level.icon || "star",
-        text: `LV${level.level} · ${level.title}`,
-        className: "user-level-poster-badge",
-        title: `LV${level.level} · ${level.title}`,
-      };
-    });
+    api.renderAfterWrapperOutlet("post-meta-data-poster-name", PostLevelBadge);
   }
 
   // Level badge inside the user card (shown on avatar/username hover).
   if (hasApi(api, "renderInOutlet")) {
     api.renderInOutlet("user-card-after-username", UserLevelBadge);
+
+    // LVx -> LVx+1 progress bar in the user card, next to the join date.
+    // `user-card-metadata` is a plain outlet with no block, so a connector
+    // there is additive and never replaces core markup.
+    api.renderInOutlet("user-card-metadata", UserLevelProgress);
   }
 });

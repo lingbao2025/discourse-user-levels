@@ -43,6 +43,12 @@ module ::DiscourseUserLevels
         icon: result.level&.icon.presence || "star",
         icon_url: result.level&.icon_url,
         exp: result.exp_total.to_i,
+        # Progress towards the next level, so the user card can draw the
+        # LVx -> LVx+1 bar without a second request.
+        progress: result.progress.to_f,
+        next_level: result.next_level&.level.to_i,
+        next_min_exp: result.next_level&.min_exp.to_i,
+        max_level: result.max_level == true,
       }
     rescue StandardError => e
       Rails.logger.warn("[user-levels] summary_for failed user=#{user&.id}: #{e.class}: #{e.message}")

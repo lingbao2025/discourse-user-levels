@@ -64,6 +64,19 @@
     font-size: 1.05rem;
     font-weight: 700;
     white-space: nowrap;
+
+    // Uploaded icon: the image itself is the badge, so drop the colored pill
+    // background and let the PNG keep its own proportions.
+    &--custom {
+      padding: 0 2px;
+      background: transparent;
+      color: var(--primary);
+
+      .ul-icon-img {
+        height: 2.4em;
+        max-height: none;
+      }
+    }
   }
 
   &-main {
@@ -164,12 +177,23 @@
   }
 }
 
+// Uploaded icons are shown at their own proportions: the icon box keeps the
+// image's intrinsic aspect ratio (e.g. 200x80 -> 2.5:1) instead of forcing a
+// 1em square, and only caps the height so a large upload stays in line with
+// the surrounding text.
+.ul-icon-box {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
 .ul-icon-img {
-  width: 1em;
-  height: 1em;
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 2em;
+  max-width: 100%;
   object-fit: contain;
-  vertical-align: middle;
-  margin-right: 4px;
 }
 
 .ul-level-dot {
@@ -270,7 +294,143 @@
       width: 0.9em;
       height: 0.9em;
     }
+
+    &--custom {
+      background: transparent;
+      color: var(--primary);
+      padding: 0 2px;
+
+      .ul-icon-img {
+        width: auto;
+        height: 1.9em;
+        max-width: none;
+      }
+    }
   }
+}
+
+// Level badge in the post author line (rendered after the username span).
+// On mobile the `.names > span` rule gives every span an ellipsis; the badge
+// is set inline-flex here so it stays in the row without clipping the icon.
+//
+// `.names` is a flex container and core pins every child with an explicit
+// `order` (username 1, poster icons 2, user title 4) once it wraps on mobile.
+// Without an order the badge defaults to 0 and jumps in front of the username,
+// so it takes the same slot as the built-in poster icons and must never wrap.
+.names {
+  .ul-poster-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    order: 2;
+    vertical-align: middle;
+    line-height: 1.4;
+
+    &--custom {
+      background: transparent;
+    }
+
+    .ul-poster-icon {
+      display: block;
+      width: auto;
+      height: 2.1em;
+      max-width: none;
+      object-fit: contain;
+    }
+
+    .ul-poster-glyph {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5em;
+      height: 1.5em;
+      border-radius: 50%;
+      color: #fff;
+
+      .d-icon {
+        width: 0.85em;
+        height: 0.85em;
+        font-size: 0.9em;
+      }
+    }
+
+    .ul-poster-label {
+      color: var(--primary-high);
+      font-size: 0.76rem;
+      font-weight: 500;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+  }
+}
+
+// LVx -> LVx+1 progress bar in the user card, rendered into the
+// `user-card-metadata` outlet next to the join date.
+.ul-progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.ul-progress-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.ul-progress-icon {
+  display: block;
+  width: auto;
+  height: 1.7em;
+  max-width: none;
+  object-fit: contain;
+}
+
+.ul-progress-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  color: #fff;
+
+  .d-icon {
+    width: 0.8em;
+    height: 0.8em;
+    font-size: 0.85em;
+  }
+}
+
+.ul-progress-levels {
+  color: var(--primary-high);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ul-progress-exp,
+.ul-progress-max {
+  margin-left: auto;
+  color: var(--primary-medium);
+  white-space: nowrap;
+}
+
+.ul-progress-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--primary-low);
+  overflow: hidden;
+}
+
+.ul-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--tertiary);
+  transition: width 0.3s ease;
 }
 
 // Admin page

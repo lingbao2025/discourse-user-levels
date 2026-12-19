@@ -1,6 +1,7 @@
 import { concat } from "@ember/helper";
 import { on } from "@ember/modifier";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
+import { or } from "discourse/truth-helpers";
 import { i18n } from "discourse-i18n";
 
 export default <template>
@@ -12,17 +13,19 @@ export default <template>
           style={{concat "border-left-color: " @controller.currentColor}}
         >
           <div
-            class="ul-hero-badge"
-            style={{concat "background: " @controller.currentColor}}
+            class={{@controller.heroBadgeClass}}
+            style={{@controller.heroBadgeStyle}}
           >
-            {{#if @controller.current.icon_url}}
-              <img
-                class="ul-icon-img"
-                src={{@controller.current.icon_url}}
-                alt=""
-              />
+            {{#if @controller.hasCustomIcon}}
+              <span class="ul-icon-box">
+                <img
+                  class="ul-icon-img"
+                  src={{@controller.current.icon_url}}
+                  alt=""
+                />
+              </span>
             {{else}}
-              {{dIcon @controller.currentIcon}}
+              {{dIcon (or @controller.current.icon "star")}}
             {{/if}}
             <span>LV{{@controller.current.level}}</span>
           </div>
@@ -85,10 +88,20 @@ export default <template>
                 class="ul-level-item {{if level.isCurrent 'is-current'}}"
                 data-level-id={{level.id}}
               >
-                <span
-                  class="ul-level-dot"
-                  style={{concat "background: " level.color}}
-                ></span>
+                {{#if level.icon_url}}
+                  <span class="ul-icon-box">
+                    <img
+                      class="ul-icon-img"
+                      src={{level.icon_url}}
+                      alt=""
+                    />
+                  </span>
+                {{else}}
+                  <span
+                    class="ul-level-dot"
+                    style={{concat "background: " level.color}}
+                  ></span>
+                {{/if}}
                 <div class="ul-level-main">
                   <strong>LV{{level.level}}
                     ·

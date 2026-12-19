@@ -9,3 +9,7 @@ plugins:
   user_levels_display_in_posts:
     default: true
     client: true
+  # The label ("LVx · title") next to the icon in post authors is opt-in.
+  user_levels_show_poster_label:
+    default: false
+    client: true

@@ -3,6 +3,7 @@ en:
     user_levels_enabled: "Enable user levels and titles"
     user_levels_checkin_exp: "Experience granted per daily check-in (a day grants at most once, 0 disables)"
     user_levels_display_in_posts: "Show the level badge next to post authors"
+    user_levels_show_poster_label: "Show the \"LVx · title\" label next to the poster level badge"
   user_levels:
     title: "Level Center"
     subtitle: "Earn experience from check-ins, topics, replies and likes. Levels upgrade automatically."

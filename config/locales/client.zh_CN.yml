@@ -18,6 +18,9 @@ zh_CN:
       empty_state: "管理员还没有配置等级"
       disabled: "等级功能当前已关闭"
       hero_hint: "经验来自签到与论坛活跃，经验不可消费、不可兑换"
+      card:
+        to_next: "距 LV%{level} 还需 %{points} 经验"
+        max: "已达最高等级"
       refresh: "刷新"
       nav: "等级中心"
       activity:

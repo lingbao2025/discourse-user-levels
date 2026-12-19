@@ -3,6 +3,7 @@ zh_CN:
     user_levels_enabled: "启用用户等级与头衔"
     user_levels_checkin_exp: "每日签到获得的经验值（签到与补签同一天只计一次，0 表示签到不加经验）"
     user_levels_display_in_posts: "在帖子作者用户名旁显示等级徽章"
+    user_levels_show_poster_label: "在帖子楼层的等级徽章旁显示「LVx · 头衔」文字"
   user_levels:
     title: "等级中心"
     subtitle: "签到、发帖、回帖、获赞都能获得经验，累计经验自动升级"

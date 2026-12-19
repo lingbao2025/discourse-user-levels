@@ -44,8 +44,22 @@ export default class UserLevelsController extends Controller {
     return this.current?.color || DEFAULT_COLOR;
   }
 
-  get currentIcon() {
-    return this.current?.icon || DEFAULT_ICON;
+  get hasCustomIcon() {
+    return !!this.current?.icon_url;
+  }
+
+  // Built-in icon levels keep the solid level color pill; uploaded icons are
+  // shown as-is (no background) with dark text for contrast.
+  get heroBadgeClass() {
+    return this.hasCustomIcon
+      ? "ul-hero-badge ul-hero-badge--custom"
+      : "ul-hero-badge";
+  }
+
+  get heroBadgeStyle() {
+    return this.hasCustomIcon
+      ? ""
+      : `background: ${this.currentColor}; color: #fff`;
   }
 
   get nextLevel() {
